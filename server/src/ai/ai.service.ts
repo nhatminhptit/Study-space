@@ -14,6 +14,7 @@ export interface MindmapNodeData {
 export interface FlashcardItem {
   question: string;
   answer: string;
+  hint?: string;
 }
 
 export interface ChatHistoryItem {
@@ -317,10 +318,20 @@ ${cleanContent}`;
     }
 
     const safeCount = Math.min(Math.max(Number(count) || 5, 1), 20);
-    const prompt = `Tạo đúng ${safeCount} thẻ ghi nhớ (flashcard) ôn tập bằng tiếng Việt từ nội dung sau.
-Chỉ trả về một mảng JSON hợp lệ theo cấu trúc:
+    const prompt = `Bạn là giáo viên soạn bộ thẻ ghi nhớ (flashcard) để sinh viên ôn tập.
+Tạo đúng ${safeCount} flashcard bằng tiếng Việt từ nội dung bên dưới.
+
+Yêu cầu:
+- Chỉ dùng kiến thức có trong nội dung, không bịa thêm.
+- Bao quát các ý quan trọng nhất (định nghĩa, khái niệm, công thức, nguyên nhân - kết quả, so sánh), mỗi thẻ một ý, không trùng lặp.
+- "question": câu hỏi ngắn gọn, rõ ràng, tự hiểu được khi đứng riêng (tối đa 25 từ).
+- "answer": đáp án chính xác, súc tích (1-2 câu, tối đa 50 từ).
+- "hint": gợi ý ngắn giúp nhớ ra đáp án nhưng không lộ đáp án (tối đa 12 từ).
+- Không dùng markdown, không đánh số thứ tự trong câu hỏi.
+
+Chỉ trả về MỘT mảng JSON hợp lệ, không thêm giải thích, đúng cấu trúc:
 [
-  { "question": "Câu hỏi ngắn gọn", "answer": "Đáp án súc tích" }
+  { "question": "Câu hỏi ngắn gọn", "answer": "Đáp án súc tích", "hint": "Gợi ý ngắn" }
 ]
 
 Nội dung:
