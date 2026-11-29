@@ -7,6 +7,7 @@ import { DocumentModule } from './document/document.module.js';
 import { SocketModule } from './socket/socket.module.js';
 import { AiModule } from './ai/ai.module.js';
 import { AnalysisModule } from './analysis/analysis.module.js';
+import { FlashcardModule } from './flashcard/flashcard.module.js';
 import { ChatModule } from './chat/chat.module.js';
 
 @Module({
@@ -17,6 +18,7 @@ import { ChatModule } from './chat/chat.module.js';
     SocketModule,
     AiModule,
     AnalysisModule,
+    FlashcardModule,
     ChatModule,
   ],
   controllers: [AppController],
