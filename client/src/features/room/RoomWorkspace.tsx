@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import CopyButton from "../../components/CopyButton";
 import type { Room } from "../../services/rooms";
 import AiTutorPanel from "../ai-tutor/AiTutorPanel";
+import FlashcardPanel from "../flashcard/FlashcardPanel";
 import MindmapPanel from "../mindmap/MindmapPanel";
 import WhiteboardPanel from "../whiteboard/WhiteboardPanel";
 import MusicPanel from "../music/MusicPanel";
@@ -20,10 +21,6 @@ const MAIN_TABS: { id: MainTab; label: string }[] = [
   { id: "flashcard", label: "Flashcard" },
   { id: "ai-tutor", label: "AI Tutor" },
 ];
-
-function Placeholder({ title }: { title: string }) {
-  return <div className="placeholder">{title} – đang phát triển</div>;
-}
 
 export default function RoomWorkspace({ room }: { room: Room }) {
   const [tab, setTab] = useState<MainTab>("whiteboard");
@@ -54,7 +51,7 @@ export default function RoomWorkspace({ room }: { room: Room }) {
   const panels: Record<MainTab, ReactNode> = {
     whiteboard: <WhiteboardPanel roomId={room.id} />,
     mindmap: <MindmapPanel />,
-    flashcard: <Placeholder title="Flashcard" />,
+    flashcard: <FlashcardPanel />,
     "ai-tutor": <AiTutorPanel />,
   };
 
