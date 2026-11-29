@@ -1,0 +1,203 @@
+/* tab Flashcard: upload PDF -> AI sinh cau hoi -> the lat (T04DEF2) */
+.flashcard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+/* khung chon file */
+.fc-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.fc-upload.dragging {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.fc-upload label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fc-hint-text {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--muted);
+}
+.fc-status {
+  text-align: center;
+  color: var(--muted);
+}
+.fc-error {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.fc-warn {
+  font-size: 12px;
+  color: #b45309;
+}
+
+/* bo the */
+.fc-deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.fc-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.fc-deck-head h3 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+.fc-progress span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s;
+}
+.fc-counter {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* the lat 3D */
+.fc-card {
+  width: 100%;
+  height: 280px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1200px;
+}
+.fc-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+.fc-card.flipped .fc-card-inner {
+  transform: rotateY(180deg);
+}
+.fc-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backface-visibility: hidden;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: center;
+}
+.fc-face.back {
+  transform: rotateY(180deg);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.fc-face-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fc-face-hint {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+}
+.fc-card.known .fc-face.front {
+  border-color: var(--success);
+}
+
+/* nut dieu khien */
+.fc-controls,
+.fc-marks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.fc-marks .known-btn {
+  border-color: var(--success);
+  color: var(--success);
+}
+.fc-marks .known-btn.active {
+  background: var(--success);
+  color: #fff;
+}
+.fc-keys {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ket qua cuoi bo the */
+.fc-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.fc-summary strong {
+  font-size: 28px;
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-card-inner {
+    transition: none;
+  }
+}
